@@ -57,3 +57,31 @@ jobs:
             echo "::error::HTMLs dessincronizados do JSX — rode 'npm --prefix tools run build' e commite o resultado"
             exit 1
           fi
+
+  smoke:
+    name: Páginas abrem sem erro de JS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: tools/package-lock.json
+
+      - name: Install tools
+        working-directory: tools
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: tools
+        run: npx playwright install --with-deps chromium
+
+      # Abre cada página num navegador headless; falha com erro de JS, página
+      # em branco ou React do CDN que não confere com o hash SRI.
+      - name: Smoke test
+        run: npm --prefix tools run smoke

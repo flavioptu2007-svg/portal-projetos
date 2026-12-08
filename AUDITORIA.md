@@ -163,3 +163,20 @@ Baseline (Chromium headless via Playwright, servidor local, 29 páginas): nenhum
 - Links locais: `tools/check_site.py` sem referências quebradas.
 - Acessibilidade corrigida: `lang="en"` em `quiz_historico_en.html` (estava `pt-BR`); `aria-label`/`for` em campos sem rótulo (gabaritos OMREdu, gestão escolar, bingo, minha história, corretor pro).
 - Pendente: confirmar se o identificador de modelo `claude-opus-5-5` em `omredu_claude.js` está disponível na conta que usará a rota; migrar corretores OMREdu para a `ia-lab-api` (item 2.2).
+
+---
+
+## 5. Auditoria de 2026-12-08
+
+Base: `main` em `ea29b5c`. Resultado antes das mudanças: `tools/check_site.py` sem problemas; `npm --prefix tools run build` sem diferença (HTMLs em sincronia com o JSX); `npm audit` com 0 vulnerabilidades; as 29 páginas abrem no Chromium headless sem erro de JavaScript.
+
+| # | Área | Achado | Sev. | Status |
+|---|---|---|---|---|
+| 15 | Segurança | React 18.3.1 carregado do jsDelivr sem `integrity` (SRI) em 5 páginas: um arquivo adulterado no CDN rodaria nas páginas dos alunos | MÉDIA | **Corrigido**: `integrity` + `crossorigin` nos 10 `<script>`; `check_site.py` agora reprova script externo sem SRI |
+| 16 | Hosting | Sem `X-Content-Type-Options` nem `Referrer-Policy` | BAIXA | **Corrigido** em `firebase.json` (`nosniff`, `strict-origin-when-cross-origin`) |
+| 17 | Testes | A validação no navegador era manual | BAIXA | **Corrigido**: `tools/smoke.js` + job `smoke` no CI (erro de JS, página em branco ou SRI inválido reprovam) |
+| 18 | Conteúdo | Códigos BNCC apontados em 2.1 | — | Conferidos nos usos atuais (EF06HI06, EF07HI03, EF07HI04, EF06HI09): texto e conteúdo correspondem |
+| 19 | Dependências | `tailwindcss` 3.4.19 → 4.x disponível | BAIXA | **Aberto**: a v4 muda a configuração e o CLI usados por `tools/build.js` |
+| 20 | Hosting | Font Awesome 6.5.1 (CSS do cdnjs) sem SRI em 2 páginas | BAIXA | **Aberto**: hash não pôde ser obtido do cdnjs neste ambiente |
+
+O identificador `claude-opus-5-5` usado em `omredu_claude.js` é um modelo atual (pendência da seção 4 encerrada). Segue aberto o item 4 (`ia-lab-api` sem autenticação, backend fora deste repositório).
