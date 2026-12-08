@@ -58,13 +58,16 @@ validadas antes de serem anunciadas como disponíveis.
 
 | Repositório | Responsabilidade |
 | --- | --- |
-| [historiaia-copilot](https://github.com/flavioptu2007-svg/historiaia-copilot) | Experiência do professor: solicitar, revisar e utilizar materiais de História. |
 | [IA-Lab-Monolito](https://github.com/flavioptu2007-svg/IA-Lab-Monolito) | Serviços reutilizáveis de IA, provedores, áudio e RAG. |
 | [portal-projetos](https://github.com/flavioptu2007-svg/portal-projetos) | Acesso às atividades e jogos educacionais; já possui cliente da API IA-Lab. |
-| [historiaia-platform](https://github.com/flavioptu2007-svg/historiaia-platform) | Ambiente de infraestrutura e experimentação com inferência local. |
-| [IA-Lab-Enterprise](https://github.com/flavioptu2007-svg/IA-Lab-Enterprise) | Base a inventariar antes de decidir migração ou arquivamento. |
+
+> **Nota (07/12/2026):** os repositórios `historiaia-copilot`, `historiaia-platform` e `IA-Lab-Enterprise` existem nesta conta, mas são privados — por isso os links retornam 404 para quem não tem acesso. As linhas foram removidas até que sejam tornados públicos. (Corrige a nota de 04/12/2026, que os tratava como inexistentes.)
 
 Novas funcionalidades pedagógicas devem priorizar o Copilot; capacidades genéricas
 de IA devem priorizar o Monolito. A comunicação entre aplicações deve usar contratos
 de API documentados, evitando copiar implementações entre repositórios. Isso é uma
 diretriz de evolução, não uma declaração de integração já concluída.
+
+## Licença
+
+A definir — este repositório ainda não tem arquivo `LICENSE` nem declaração de licença (verificado em 04/12/2026). O repositório `IA-Lab-Monolito` usa a licença MIT; padronizar com MIT é uma opção a confirmar antes de publicar.
