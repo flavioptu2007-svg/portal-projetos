@@ -145,7 +145,7 @@ const Cadastro = ({
     className: "text-2xl font-bold text-center"
   }, "EscolaOrganizada"), /*#__PURE__*/React.createElement("h2", {
     className: "text-lg font-semibold text-gray-600 text-center"
-  }, "Cadastro de Usu\xE1rio"), /*#__PURE__*/React.createElement("input", {
+  }, "Cadastro de Usuário"), /*#__PURE__*/React.createElement("input", {
     className: "border p-2 rounded",
     placeholder: "Nome",
     value: nome,
@@ -161,7 +161,7 @@ const Cadastro = ({
   }, "Cadastrar"), /*#__PURE__*/React.createElement("button", {
     className: "text-blue-500 hover:underline",
     onClick: () => setTela("login")
-  }, "J\xE1 tenho cadastro, fazer login"));
+  }, "Já tenho cadastro, fazer login"));
 };
 
 // ---------- Componente Login ----------
@@ -196,9 +196,9 @@ const Login = ({
     className: "text-2xl font-bold text-center"
   }, "EscolaOrganizada"), /*#__PURE__*/React.createElement("h2", {
     className: "text-lg font-semibold text-gray-600 text-center"
-  }, "Login de Usu\xE1rio"), /*#__PURE__*/React.createElement("input", {
+  }, "Login de Usuário"), /*#__PURE__*/React.createElement("input", {
     className: "border p-2 rounded",
-    placeholder: "Nome do Usu\xE1rio",
+    placeholder: "Nome do Usuário",
     value: nome,
     onChange: e => setNome(e.target.value)
   }), /*#__PURE__*/React.createElement("input", {
@@ -223,7 +223,7 @@ const Login = ({
   }, "Entrar"), /*#__PURE__*/React.createElement("button", {
     className: "text-blue-500 hover:underline",
     onClick: () => setTela("cadastro")
-  }, "N\xE3o tenho cadastro"));
+  }, "Não tenho cadastro"));
 };
 
 // ---------- Componente SchedulingForm ----------
@@ -314,7 +314,7 @@ const SchedulingForm = ({
     onChange: handleChange
   }, /*#__PURE__*/React.createElement("option", {
     value: ""
-  }, "Selecione um Espa\xE7o"), espacosDisponiveis.map(esp => /*#__PURE__*/React.createElement("option", {
+  }, "Selecione um Espaço"), espacosDisponiveis.map(esp => /*#__PURE__*/React.createElement("option", {
     key: esp.value,
     value: esp.value
   }, esp.label))), /*#__PURE__*/React.createElement("select", {
@@ -345,7 +345,7 @@ const SchedulingForm = ({
     onChange: handleChange
   }, /*#__PURE__*/React.createElement("option", {
     value: ""
-  }, "Selecione um Hor\xE1rio"), horariosDisponiveis.map((horario, index) => /*#__PURE__*/React.createElement("option", {
+  }, "Selecione um Horário"), horariosDisponiveis.map((horario, index) => /*#__PURE__*/React.createElement("option", {
     key: index,
     value: horario
   }, horario))), /*#__PURE__*/React.createElement("input", {
@@ -366,7 +366,7 @@ const SchedulingForm = ({
     value: u.nome
   }, u.nome))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
     className: "text-sm text-gray-500"
-  }, "Auxiliares (Ctrl/Cmd + clique para selecionar v\xE1rios)"), /*#__PURE__*/React.createElement("select", {
+  }, "Auxiliares (Ctrl/Cmd + clique para selecionar vários)"), /*#__PURE__*/React.createElement("select", {
     multiple: true,
     className: "border p-2 rounded w-full",
     name: "auxiliares",
@@ -439,7 +439,7 @@ const Filters = ({
     onChange: handleChange
   }, /*#__PURE__*/React.createElement("option", {
     value: ""
-  }, "Todos os Espa\xE7os"), espacosDisponiveis.map(esp => /*#__PURE__*/React.createElement("option", {
+  }, "Todos os Espaços"), espacosDisponiveis.map(esp => /*#__PURE__*/React.createElement("option", {
     key: esp.value,
     value: esp.value
   }, esp.label))), /*#__PURE__*/React.createElement("div", {
@@ -495,9 +495,9 @@ const SchedulingList = ({
     className: "border p-2"
   }, "Data"), /*#__PURE__*/React.createElement("th", {
     className: "border p-2"
-  }, "Hor\xE1rio"), /*#__PURE__*/React.createElement("th", {
+  }, "Horário"), /*#__PURE__*/React.createElement("th", {
     className: "border p-2"
-  }, "Espa\xE7o"), /*#__PURE__*/React.createElement("th", {
+  }, "Espaço"), /*#__PURE__*/React.createElement("th", {
     className: "border p-2"
   }, "Equipamento"), /*#__PURE__*/React.createElement("th", {
     className: "border p-2"
@@ -515,7 +515,7 @@ const SchedulingList = ({
     className: "border p-2"
   }, "Agendado por"), /*#__PURE__*/React.createElement("th", {
     className: "border p-2"
-  }, "A\xE7\xF5es"))), /*#__PURE__*/React.createElement("tbody", null, agendamentosFiltrados.map(a => /*#__PURE__*/React.createElement("tr", {
+  }, "Ações"))), /*#__PURE__*/React.createElement("tbody", null, agendamentosFiltrados.map(a => /*#__PURE__*/React.createElement("tr", {
     key: a._id,
     className: "hover:bg-gray-50"
   }, /*#__PURE__*/React.createElement("td", {
@@ -622,7 +622,7 @@ const App = () => {
     className: "text-2xl font-bold"
   }, "EscolaOrganizada"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm text-gray-500"
-  }, "Usu\xE1rio logado: ", usuario.nome, " (", usuario.tipo, ")")), /*#__PURE__*/React.createElement("button", {
+  }, "Usuário logado: ", usuario.nome, " (", usuario.tipo, ")")), /*#__PURE__*/React.createElement("button", {
     className: "bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 text-sm",
     onClick: handleLogout
   }, "Sair")), /*#__PURE__*/React.createElement(SchedulingForm, {
