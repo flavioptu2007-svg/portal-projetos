@@ -800,7 +800,7 @@ function updateOnlineStatus() {
 async function registerSW() {
   if ('serviceWorker' in navigator) {
     try {
-      const reg = await navigator.serviceWorker.register('sw_omredu.js');
+      const reg = await navigator.serviceWorker.register('sw_omredu.js', { scope: './omredu_corretor_hibrido.html' });
       console.log('[SW] Registered:', reg.scope);
     } catch (e) {
       console.warn('[SW] Failed:', e);

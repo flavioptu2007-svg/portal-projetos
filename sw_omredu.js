@@ -8,8 +8,8 @@
 
 const CACHE_NAME = 'omredu-v2';
 const ASSETS_TO_CACHE = [
-  '/omredu_corretor_hibrido.html',
-  '/omredu_claude.js',
+  './omredu_corretor_hibrido.html',
+  './omredu_claude.js',
 ];
 
 // Recursos CDN (OpenCV.js, Google Fonts) cacheados sob demanda
@@ -28,7 +28,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME && key !== CDN_CACHE)
+          .filter((key) => key.startsWith('omredu-') && key !== CACHE_NAME && key !== CDN_CACHE)
           .map((key) => caches.delete(key))
       )
     )
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(() =>
-        caches.match('/omredu_corretor_hibrido.html')
+        caches.match('./omredu_corretor_hibrido.html')
       )
     );
     return;
