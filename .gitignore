@@ -7,3 +7,8 @@ Thumbs.db
 .servidor.pid
 .firebase/
 tools/node_modules/
+
+# Segredos locais
+.env
+.env.*
+!.env.example
