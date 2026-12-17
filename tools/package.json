@@ -1,13 +1,15 @@
 {
   "name": "portal-projetos-tools",
   "private": true,
-  "description": "Compila o JSX de src/jsx/ e o CSS do Tailwind para dentro das páginas HTML.",
+  "description": "Compila o JSX de src/jsx/ e o CSS do Tailwind para dentro das páginas HTML e testa as páginas num navegador headless.",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "smoke": "node smoke.js"
   },
   "devDependencies": {
-    "@babel/core": "8.1.5",
+    "@babel/core": "8.1.8",
     "@babel/preset-react": "8.1.5",
+    "playwright": "1.66.0",
     "tailwindcss": "3.4.19"
   },
   "overrides": {
