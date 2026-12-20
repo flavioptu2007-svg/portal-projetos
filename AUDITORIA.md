@@ -177,6 +177,6 @@ Base: `main` em `ea29b5c`. Resultado antes das mudanças: `tools/check_site.py` 
 | 17 | Testes | A validação no navegador era manual | BAIXA | **Corrigido**: `tools/smoke.js` + job `smoke` no CI (erro de JS, página em branco ou SRI inválido reprovam) |
 | 18 | Conteúdo | Códigos BNCC apontados em 2.1 | — | Conferidos nos usos atuais (EF06HI06, EF07HI03, EF07HI04, EF06HI09): texto e conteúdo correspondem |
 | 19 | Dependências | `tailwindcss` 3.4.19 → 4.x disponível | BAIXA | **Aberto**: a v4 muda a configuração e o CLI usados por `tools/build.js` |
-| 20 | Hosting | Font Awesome 6.5.1 (CSS do cdnjs) sem SRI em 2 páginas | BAIXA | **Aberto**: hash não pôde ser obtido do cdnjs neste ambiente |
+| 20 | Hosting | Font Awesome 6.5.1 (CSS do cdnjs) sem SRI em 2 páginas | BAIXA | **Corrigido em 2026-12-20**: `integrity` sha512 calculado do pacote npm `@fortawesome/fontawesome-free@6.5.1` (mesmo arquivo que o cdnjs serve) + `crossorigin` |
 
 O identificador `claude-opus-5-5` usado em `omredu_claude.js` é um modelo atual (pendência da seção 4 encerrada). Segue aberto o item 4 (`ia-lab-api` sem autenticação, backend fora deste repositório).

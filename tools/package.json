@@ -7,9 +7,9 @@
     "smoke": "node smoke.js"
   },
   "devDependencies": {
-    "@babel/core": "8.1.8",
+    "@babel/core": "8.1.9",
     "@babel/preset-react": "8.1.5",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "tailwindcss": "3.4.19"
   },
   "overrides": {
