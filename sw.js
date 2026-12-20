@@ -10,10 +10,11 @@
    - Nada de respostas de erro é gravado no cache.
    ============================================================ */
 
-const CACHE = "profhistoria-v1";
+const CACHE = "profhistoria-v2";
 
 const SHELL = [
   "./index.html",
+  "./ia_api.js",
   "./manifest.json",
   "./favicon.ico",
   "./favicon.png",
@@ -32,12 +33,15 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys
+        .filter((k) => /^profhistoria-v\d+$/.test(k) && k !== CACHE)
+        .map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
 
   // Só intercepta requisições do próprio portal (mesmo origin).
@@ -47,28 +51,24 @@ self.addEventListener("fetch", (event) => {
   // NOTA: JSON fica de fora de propósito — dados podem mudar (quizzes, i18n).
   if (/\.(png|ico)$/.test(url.pathname)) {
     event.respondWith(
-      caches.match(event.request).then((hit) => hit || fetch(event.request))
+      caches.match(event.request, { cacheName: CACHE }).then((hit) => hit || fetch(event.request))
     );
     return;
   }
 
-  // Navegação (HTML, incluindo a raiz "/"): network-first.
-  if (event.request.mode === "navigate") {
-    event.respondWith(
-      fetch(event.request)
-        .then((resp) => {
-          // Só grava no cache se for resposta válida (evita 404/500 offline).
-          if (resp.ok) {
-            const clone = resp.clone();
-            caches.open(CACHE).then((cache) => cache.put(event.request, clone)).catch(() => {});
-          }
-          return resp;
-        })
-        .catch(() =>
-          caches.match(event.request).then(
-            (hit) => hit || caches.match("./index.html")
-          )
-        )
-    );
+  // O HTML de reserva serve somente para navegações, nunca para scripts.
+  const navigation = event.request.mode === "navigate";
+  if (navigation || url.href === new URL("./ia_api.js", self.location).href) {
+    const network = fetch(event.request);
+    event.waitUntil(network.then((resp) => {
+      if (!resp.ok) return;
+      const clone = resp.clone();
+      return caches.open(CACHE).then((cache) => cache.put(event.request, clone));
+    }).catch(() => {}));
+    event.respondWith(network.catch(async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(event.request);
+      return hit || (navigation && await cache.match("./index.html")) || Response.error();
+    }));
   }
 });

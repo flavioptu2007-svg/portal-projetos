@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 ATTR = re.compile(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
-JSON_FILES = ("manifest.json", "firebase.json", ".firebaserc")
+JSON_FILES = ("manifest.json", "manifest-omredu.json", "firebase.json", ".firebaserc")
 
 
 def is_local(ref: str) -> bool:

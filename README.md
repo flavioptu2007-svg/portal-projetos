@@ -36,9 +36,25 @@ gratuito; não habilitar chamadas pagas automaticamente.
 ## Instalação e funcionamento offline
 
 O service worker é registrado em contexto seguro, como HTTPS ou localhost.
-O cache inicial inclui a página principal, o manifesto e os ícones. As navegações
+O cache inicial inclui a página principal, o cliente `ia_api.js`, o manifesto e os ícones. As navegações
 HTML usam rede primeiro e cache como alternativa. O cache não garante que todos os
 scripts, recursos de atividades ou serviços de IA estejam disponíveis offline.
+
+O corretor híbrido OMREdu tem um registro próprio limitado à sua página.
+Depois de abrir os dois aplicativos online, cada um mantém seu cache ao atualizar
+o outro. O modo local de leitura ainda depende do carregamento do OpenCV.
+
+Para verificar a navegação offline nas duas ordens de abertura, use um ambiente
+virtual com Playwright e execute na raiz do projeto
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tools/check_offline.py
+```
+
+Se o Chromium já estiver instalado, defina `CHROME_PATH` com o caminho do executável
+e pule a instalação do navegador.
 
 Em um endereço IP da rede local via HTTP, o registro do service worker não ocorre.
 Um atalho na tela inicial não comprova funcionamento offline.

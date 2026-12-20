@@ -6,10 +6,11 @@
    - Nada de respostas de erro é gravado no cache.
    ============================================================ */
 
-const CACHE_NAME = 'omredu-v2';
+const CACHE_NAME = 'omredu-v3';
 const ASSETS_TO_CACHE = [
-  '/omredu_corretor_hibrido.html',
-  '/omredu_claude.js',
+  './omredu_corretor_hibrido.html',
+  './omredu_claude.js',
+  './manifest-omredu.json',
 ];
 
 // Recursos CDN (OpenCV.js, Google Fonts) cacheados sob demanda
@@ -19,8 +20,8 @@ const CDN_HOSTS = ['docs.opencv.org', 'fonts.googleapis.com', 'fonts.gstatic.com
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -28,12 +29,12 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME && key !== CDN_CACHE)
+          .filter((key) => /^omredu-(cdn-)?v\d+$/.test(key) &&
+            key !== CACHE_NAME && key !== CDN_CACHE)
           .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -44,7 +45,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(() =>
-        caches.match('/omredu_corretor_hibrido.html')
+        caches.match('./omredu_corretor_hibrido.html', { cacheName: CACHE_NAME })
       )
     );
     return;
@@ -80,6 +81,6 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request, { cacheName: CACHE_NAME }))
   );
 });
