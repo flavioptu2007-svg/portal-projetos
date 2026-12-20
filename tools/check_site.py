@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 ATTR = re.compile(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']', re.IGNORECASE)
-JSON_FILES = ("manifest.json", "manifest-omredu.json", "firebase.json", ".firebaserc")
+JSON_FILES = ("manifest.json", "firebase.json", ".firebaserc")
 
 
 def is_local(ref: str) -> bool:
@@ -53,14 +53,14 @@ def check_html() -> list[str]:
 
 def check_json() -> list[str]:
     problems: list[str] = []
-    for name in JSON_FILES:
-        path = ROOT / name
+    configs = [ROOT / name for name in JSON_FILES]
+    for path in [*configs, *sorted(ROOT.glob("manifest-*.json"))]:
         if not path.exists():
             continue
         try:
             json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
-            problems.append(f"{name}: JSON inválido ({exc})")
+            problems.append(f"{path.name}: JSON inválido ({exc})")
     return problems
 
 
