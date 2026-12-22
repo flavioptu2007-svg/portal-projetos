@@ -12,7 +12,7 @@
 :root{
   --primary:#4f46e5;--primary-light:#818cf8;--primary-dark:#3730a3;
   --success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;
-  --bg:#f1f5f9;--card:#fff;--text:#1e293b;--text-light:#64748b;
+  --bg:#f1f5f9;--card:#fff;--text:#1e293b;--text-light:#59687c;
   --border:#e2e8f0;--radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
   --shadow-lg:0 10px 25px rgba(0,0,0,.1);
   --font:'Segoe UI',system-ui,-apple-system,sans-serif;
@@ -257,18 +257,18 @@ textarea.code-input:focus{border-color:var(--primary-light)}
 
 <!-- ─── Tabs ─────────────────────────────────────────────── -->
 <div class="tabs" role="tablist">
-  <button class="tab active" data-tab="grade" onclick="switchTab('grade')"><span class="icon">📅</span> Grade Semanal</button>
-  <button class="tab" data-tab="relatorios" onclick="switchTab('relatorios')"><span class="icon">📊</span> Relatórios</button>
-  <button class="tab" data-tab="ocupacao" onclick="switchTab('ocupacao')"><span class="icon">🏛️</span> Ocupação</button>
-  <button class="tab" data-tab="backup" onclick="switchTab('backup')"><span class="icon">💾</span> Backup</button>
-  <button class="tab" data-tab="admin" onclick="switchTab('admin')"><span class="icon">⚙️</span> Admin</button>
+  <button class="tab active" role="tab" id="tab-grade" aria-controls="panel-grade" aria-selected="true" data-tab="grade" onclick="switchTab('grade')"><span class="icon">📅</span> Grade Semanal</button>
+  <button class="tab" role="tab" id="tab-relatorios" aria-controls="panel-relatorios" aria-selected="false" data-tab="relatorios" onclick="switchTab('relatorios')"><span class="icon">📊</span> Relatórios</button>
+  <button class="tab" role="tab" id="tab-ocupacao" aria-controls="panel-ocupacao" aria-selected="false" data-tab="ocupacao" onclick="switchTab('ocupacao')"><span class="icon">🏛️</span> Ocupação</button>
+  <button class="tab" role="tab" id="tab-backup" aria-controls="panel-backup" aria-selected="false" data-tab="backup" onclick="switchTab('backup')"><span class="icon">💾</span> Backup</button>
+  <button class="tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-tab="admin" onclick="switchTab('admin')"><span class="icon">⚙️</span> Admin</button>
 </div>
 
 <!-- ─── Container ────────────────────────────────────────── -->
 <div class="container">
 
 <!-- ═══ Panel: Grade Semanal ═══ -->
-<div class="panel active" id="panel-grade">
+<div class="panel active" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade">
   <div class="card">
     <div class="card-header">
       <h2>📅 Grade de Aulas — Semanal</h2>
@@ -287,7 +287,7 @@ textarea.code-input:focus{border-color:var(--primary-light)}
 </div>
 
 <!-- ═══ Panel: Relatórios ═══ -->
-<div class="panel" id="panel-relatorios">
+<div class="panel" id="panel-relatorios" role="tabpanel" aria-labelledby="tab-relatorios">
   <div class="card">
     <div class="card-header">
       <h2>📊 Relatórios</h2>
@@ -311,7 +311,7 @@ textarea.code-input:focus{border-color:var(--primary-light)}
 </div>
 
 <!-- ═══ Panel: Ocupação ═══ -->
-<div class="panel" id="panel-ocupacao">
+<div class="panel" id="panel-ocupacao" role="tabpanel" aria-labelledby="tab-ocupacao">
   <div class="card">
     <div class="card-header">
       <h2>🏛️ Painel de Ocupação por Espaço</h2>
@@ -329,7 +329,7 @@ textarea.code-input:focus{border-color:var(--primary-light)}
 </div>
 
 <!-- ═══ Panel: Backup ═══ -->
-<div class="panel" id="panel-backup">
+<div class="panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup">
   <div class="card">
     <div class="card-header"><h2>💾 Backup e Restauração</h2></div>
     <div class="backup-area" id="dropArea" onclick="document.getElementById('importFile2').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleDrop(event)">
@@ -350,7 +350,7 @@ textarea.code-input:focus{border-color:var(--primary-light)}
 </div>
 
 <!-- ═══ Panel: Admin ═══ -->
-<div class="panel" id="panel-admin">
+<div class="panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
   <div class="grid-2">
     <div class="card">
       <div class="card-header"><h2>👨‍🏫 Professores</h2><button class="btn btn-primary btn-sm" onclick="openModal('professor')">+</button></div>
@@ -470,7 +470,7 @@ function showToast(msg,type='success'){
 
 // ─── Tabs ────────────────────────────────────────────────
 function switchTab(name){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on?'true':'false');});
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
   if(name==='grade') renderGrade();
   if(name==='relatorios') renderReports();

@@ -68,13 +68,13 @@ function App() {
   return React.createElement("div", { style: { fontFamily: "'IBM Plex Mono', 'Courier New', monospace", background: "#0a0a0f", minHeight: "100vh", color: "#e2e8f0" } },
     React.createElement("div", { style: { background: "linear-gradient(180deg, #0f0e17 0%, #0a0a0f 100%)", borderBottom: "1px solid #1e293b", padding: "36px 28px 28px" } },
       React.createElement("div", { style: { maxWidth: 740, margin: "0 auto" } },
-        React.createElement("div", { style: { fontSize: 10, color: "#475569", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 10 } }, "Pipeline Multi-IA \u00B7 Escola P\u00fablica \u00B7 Low-Cost"),
+        React.createElement("div", { style: { fontSize: 10, color: "#94a3b8", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 10 } }, "Pipeline Multi-IA \u00B7 Escola P\u00fablica \u00B7 Low-Cost"),
         React.createElement("h1", { style: { fontFamily: "'Fraunces', Georgia, serif", fontSize: "clamp(24px, 5vw, 38px)", fontWeight: 700, lineHeight: 1.1, margin: 0, color: "#f8fafc", letterSpacing: "-0.02em" } },
           "Arquitetura Inteligente",
           React.createElement("br"),
-          React.createElement("span", { style: { color: "#64748b", fontStyle: "italic", fontWeight: 300 } }, "sem gastar o que n\u00e3o tem")
+          React.createElement("span", { style: { color: "#94a3b8", fontStyle: "italic", fontWeight: 300 } }, "sem gastar o que n\u00e3o tem")
         ),
-        React.createElement("p", { style: { marginTop: 14, fontSize: 12, color: "#64748b", lineHeight: 1.6, maxWidth: 500 } },
+        React.createElement("p", { style: { marginTop: 14, fontSize: 12, color: "#94a3b8", lineHeight: 1.6, maxWidth: 500 } },
           "Vers\u00e3o refinada do pipeline original para professor de escola p\u00fablica. Tr\u00eas cen\u00e1rios, cada um para um contexto diferente."
         )
       )
@@ -89,9 +89,9 @@ function App() {
               border: active === w.id ? "1px solid " + w.accentColor + "50" : "1px solid #1e293b",
               borderRadius: 8, padding: "14px 12px", textAlign: "left", cursor: "pointer", transition: "all 0.2s ease"
             } },
-            React.createElement("div", { style: { fontSize: 18, marginBottom: 5, color: active === w.id ? w.accentColor : "#475569" } }, w.icon),
+            React.createElement("div", { style: { fontSize: 18, marginBottom: 5, color: active === w.id ? w.accentColor : "#94a3b8" } }, w.icon),
             React.createElement("div", { style: { fontFamily: "'Fraunces', serif", fontSize: 12, fontWeight: 600, color: active === w.id ? "#f8fafc" : "#94a3b8", lineHeight: 1.3, marginBottom: 4 } }, w.label),
-            React.createElement("div", { style: { fontSize: 10, color: active === w.id ? w.accentColor : "#475569", fontWeight: 600, letterSpacing: "0.05em" } }, w.badge)
+            React.createElement("div", { style: { fontSize: 10, color: active === w.id ? w.accentColor : "#94a3b8", fontWeight: 600, letterSpacing: "0.05em" } }, w.badge)
           )
         )
       ),
@@ -114,20 +114,20 @@ function App() {
                   React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 7, marginBottom: 3, flexWrap: "wrap" } },
                     React.createElement("div", { style: { width: 7, height: 7, borderRadius: "50%", background: step.dot, flexShrink: 0 } }),
                     React.createElement("span", { style: { fontFamily: "'Fraunces', serif", fontSize: 15, fontWeight: 600, color: "#f8fafc" } }, step.tool),
-                    React.createElement("span", { style: { fontSize: 9, color: "#475569", background: "#1e293b", padding: "2px 6px", borderRadius: 3, letterSpacing: "0.05em" } }, step.role)
+                    React.createElement("span", { style: { fontSize: 9, color: "#94a3b8", background: "#1e293b", padding: "2px 6px", borderRadius: 3, letterSpacing: "0.05em" } }, step.role)
                   ),
                   React.createElement("div", { style: { fontSize: 10, color: wf.accentColor, marginBottom: 7, letterSpacing: "0.05em" } }, step.tier),
                   React.createElement("div", { style: { fontSize: 11, color: "#94a3b8", lineHeight: 1.5, marginBottom: 5 } },
-                    React.createElement("span", { style: { color: "#64748b" } }, "\u25B8 "),
+                    React.createElement("span", { style: { color: "#94a3b8" } }, "\u25B8 "),
                     step.action
                   ),
-                  React.createElement("div", { style: { fontSize: 10, color: "#64748b", lineHeight: 1.4 } },
+                  React.createElement("div", { style: { fontSize: 10, color: "#94a3b8", lineHeight: 1.4 } },
                     React.createElement("span", { style: { color: "#334155" } }, "\u2192 "),
                     step.output
                   )
                 ),
                 React.createElement("button", { onClick: () => setExpandedTip(expandedTip === active + "-" + i ? null : active + "-" + i),
-                  style: { background: "none", border: "1px solid #1e293b", borderRadius: 4, color: expandedTip === active + "-" + i ? wf.accentColor : "#475569", fontSize: 9, padding: "4px 7px", cursor: "pointer", letterSpacing: "0.05em", whiteSpace: "nowrap" } },
+                  style: { background: "none", border: "1px solid #1e293b", borderRadius: 4, color: expandedTip === active + "-" + i ? wf.accentColor : "#94a3b8", fontSize: 9, padding: "4px 7px", cursor: "pointer", letterSpacing: "0.05em", whiteSpace: "nowrap" } },
                   expandedTip === active + "-" + i ? "fechar" : "dica \u2193"
                 )
               ),
@@ -140,19 +140,19 @@ function App() {
         ),
         // Economy + Highlight
         React.createElement("div", { style: { marginTop: 18, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 } },
-          React.createElement("div", { style: { background: "#0a0a0f", border: "1px solid #1e293b", borderRadius: 6, padding: "10px 13px", fontSize: 11, color: "#64748b" } },
+          React.createElement("div", { style: { background: "#0a0a0f", border: "1px solid #1e293b", borderRadius: 6, padding: "10px 13px", fontSize: 11, color: "#94a3b8" } },
             React.createElement("div", { style: { color: wf.accentColor, fontSize: 9, marginBottom: 3, letterSpacing: "0.1em" } }, "ECONOMIA"),
             wf.saving
           ),
           React.createElement("div", { style: { background: "#0a0a0f", border: "1px solid " + wf.accentColor + "30", borderRadius: 6, padding: "10px 13px", fontSize: 11, color: wf.accentColor } },
-            React.createElement("div", { style: { color: "#64748b", fontSize: 9, marginBottom: 3, letterSpacing: "0.1em" } }, "VANTAGEM CHAVE"),
+            React.createElement("div", { style: { color: "#94a3b8", fontSize: 9, marginBottom: 3, letterSpacing: "0.1em" } }, "VANTAGEM CHAVE"),
             wf.highlight
           )
         )
       ),
       // Comparison table
       React.createElement("div", null,
-        React.createElement("div", { style: { fontSize: 10, color: "#475569", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 10 } }, "Comparativo r\u00e1pido"),
+        React.createElement("div", { style: { fontSize: 10, color: "#94a3b8", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: 10 } }, "Comparativo r\u00e1pido"),
         React.createElement("div", { style: { border: "1px solid #1e293b", borderRadius: 8, overflow: "hidden" } },
           React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", background: "#0f1117", borderBottom: "1px solid #1e293b" } },
             ["", "Gratuito", "H\u00edbrido", "Offline"].map((h, i) =>
@@ -161,7 +161,7 @@ function App() {
           ),
           comparisonData.map((row, i) =>
             React.createElement("div", { key: i, style: { display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", borderBottom: i < comparisonData.length-1 ? "1px solid #0f1117" : "none", background: i % 2 === 0 ? "rgba(255,255,255,0.025)" : "transparent" } },
-              React.createElement("div", { style: { padding: "9px 12px", fontSize: 11, color: "#64748b" } }, row.feature),
+              React.createElement("div", { style: { padding: "9px 12px", fontSize: 11, color: "#94a3b8" } }, row.feature),
               [row.free, row.hybrid, row.offline].map((val, j) =>
                 React.createElement("div", { key: j, style: { padding: "9px 12px", fontSize: 11, color: val.startsWith("\u2713")?"#4ade80":val.startsWith("\u26A0")?"#fbbf24":"#94a3b8", textAlign: "center" } }, val)
               )
@@ -170,8 +170,8 @@ function App() {
         )
       ),
       // Recommendation
-      React.createElement("div", { style: { marginTop: 20, padding: "13px 15px", background: "rgba(255,255,255,0.02)", borderRadius: 6, borderLeft: "2px solid #1e293b", fontSize: 11, color: "#475569", lineHeight: 1.6 } },
-        React.createElement("span", { style: { color: "#64748b" } }, "Recomenda\u00e7\u00e3o para seu contexto: "),
+      React.createElement("div", { style: { marginTop: 20, padding: "13px 15px", background: "rgba(255,255,255,0.02)", borderRadius: 6, borderLeft: "2px solid #1e293b", fontSize: 11, color: "#94a3b8", lineHeight: 1.6 } },
+        React.createElement("span", { style: { color: "#94a3b8" } }, "Recomenda\u00e7\u00e3o para seu contexto: "),
         "Use ", React.createElement("strong", { style: { color: "#f8fafc" } }, "Gratuito"), " no dia a dia, ",
         React.createElement("strong", { style: { color: "#f8fafc" } }, " H\u00edbrido"), " nos projetos maiores (OMREdu, Origins), ",
         "e ", React.createElement("strong", { style: { color: "#f8fafc" } }, "Offline"), " quando precisar processar dados de alunos."

@@ -125,7 +125,7 @@ function EditorPanel({ activity, setActivity, addQuestion, qType, setQType }){
   if (activity.type !== 'quiz') {
     return React.createElement('div',{className:'card'},
       React.createElement('h3',null,'Editor em breve'),
-      React.createElement('p',{style:{fontSize:12,color:'#64748b',lineHeight:1.6,whiteSpace:'pre-line'}},
+      React.createElement('p',{style:{fontSize:12,color:'#94a3b8',lineHeight:1.6,whiteSpace:'pre-line'}},
         'O editor para o tipo \"'+(ACTIVITY_TYPES.find(t=>t.id===activity.type)?.name||activity.type)+'\" estara disponivel em breve.\n\nEnquanto isso, use o tipo \"Quiz\" que ja esta completo com multipla escolha, V/F e completar lacunas.'
       )
     );
@@ -153,7 +153,7 @@ function EditorPanel({ activity, setActivity, addQuestion, qType, setQType }){
       React.createElement('div',{style:{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:12}},
         React.createElement('h3',{style:{margin:0}},`Questões (${activity.questions.length})`),
         React.createElement('select',{
-          value:qType, onChange:e=>setQType(e.target.value),
+          value:qType, onChange:e=>setQType(e.target.value), 'aria-label':'Tipo da nova questão',
           style:{width:'auto',padding:'5px 8px',fontSize:10}
         },
           QUESTION_TYPES.map(t=>React.createElement('option',{key:t.id,value:t.id},`${t.icon} ${t.label}`))
@@ -167,7 +167,7 @@ function EditorPanel({ activity, setActivity, addQuestion, qType, setQType }){
                 onClick:()=>moveQuestion(idx,-1)},'↑'),
               idx < activity.questions.length-1 && React.createElement('button',{className:'btn btn-secondary',style:{padding:'3px 8px',fontSize:9},
                 onClick:()=>moveQuestion(idx,1)},'↓'),
-              React.createElement('span',{style:{fontSize:9,color:'#475569',padding:'3px 0'}},'Arrastar'),
+              React.createElement('span',{style:{fontSize:9,color:'#94a3b8',padding:'3px 0'}},'Arrastar'),
             ),
             React.createElement(QuestionEditor,{q,idx,onChange:updateQuestion,onDelete:deleteQuestion})
           )),
@@ -200,8 +200,8 @@ function PreviewPanel({ activity }){
   return React.createElement('div',null,
     React.createElement('div',{className:'card'},
       React.createElement('h3',{style:{fontSize:16,marginBottom:6}}, activity.title || 'Sem título'),
-      activity.description && React.createElement('p',{style:{fontSize:11,color:'#64748b',marginBottom:16,lineHeight:1.5}}, activity.description),
-      React.createElement('p',{style:{fontSize:10,color:'#475569',marginBottom:14}}, `${activity.questions.length} questões`),
+      activity.description && React.createElement('p',{style:{fontSize:11,color:'#94a3b8',marginBottom:16,lineHeight:1.5}}, activity.description),
+      React.createElement('p',{style:{fontSize:10,color:'#94a3b8',marginBottom:14}}, `${activity.questions.length} questões`),
 
       activity.questions.length > 0
         ? activity.questions.map((q,qi)=>
@@ -315,7 +315,7 @@ h1{color:#01696f;border-bottom:2px solid #01696f;padding-bottom:.5rem}
   return React.createElement('div',null,
     React.createElement('div',{className:'card'},
       React.createElement('h3',null,'📋 Dados da Atividade (JSON)'),
-      React.createElement('p',{style:{fontSize:10,color:'#64748b',marginBottom:10,lineHeight:1.5}},
+      React.createElement('p',{style:{fontSize:10,color:'#94a3b8',marginBottom:10,lineHeight:1.5}},
         'Exporte para recarregar depois ou compartilhar com outros professores.'
       ),
       React.createElement('div',{className:'export-area'}, exportJSON()),
@@ -340,7 +340,7 @@ h1{color:#01696f;border-bottom:2px solid #01696f;padding-bottom:.5rem}
 
     React.createElement('div',{className:'card'},
       React.createElement('h3',null,'🗑️ Gerenciar'),
-      React.createElement('p',{style:{fontSize:10,color:'#64748b',marginBottom:10,lineHeight:1.5}},
+      React.createElement('p',{style:{fontSize:10,color:'#94a3b8',marginBottom:10,lineHeight:1.5}},
         'Limpe todas as questões e comece uma nova atividade.'
       ),
       React.createElement('button',{className:'btn btn-danger',onClick:clearActivity},'🧹 Nova atividade'),
@@ -425,7 +425,7 @@ function App(){
       React.createElement('div',{style:{marginTop:'auto',paddingTop:12,borderTop:'1px solid #1e293b'}},
         React.createElement('button',{className:'btn btn-secondary',style:{width:'100%',marginBottom:6},
           onClick:loadJSON}, '📂 Importar JSON'),
-        React.createElement('p',{style:{fontSize:9,color:'#475569',textAlign:'center'}},
+        React.createElement('p',{style:{fontSize:9,color:'#94a3b8',textAlign:'center'}},
           `${activity.questions.length} questões · Auto-save ativo`)
       )
     ),

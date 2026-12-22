@@ -196,3 +196,29 @@ A seção 5 está no PR #16 (SRI no React, cabeçalhos e smoke test no CI), aind
 
 - A lista de modelos do OpenRouter no DiárioPro (`gpt-4o-mini`, `llama-3.3-70b`, `deepseek-chat`, `qwen2.5-72b`) não foi conferida, porque `openrouter.ai` está bloqueado neste ambiente.
 - Continuam abertos os itens já listados no PR #16: Tailwind 4, SRI do Font Awesome e autenticação da `ia-lab-api`.
+
+---
+
+## 7. Acessibilidade e contraste (22/12/2026)
+
+Rodei o axe-core 4 (regras WCAG 2.0/2.1 nível A e AA) nas 29 páginas, no Chromium headless, e contei só as falhas de impacto **crítico** ou **sério**.
+
+| | Antes | Depois |
+|---|---|---|
+| Críticas (ARIA, campo sem nome) | 102 | 0 |
+| Contraste de cor | 386 | 42 |
+| Link sem distinção no texto | 1 | 1 |
+
+### Corrigido
+
+- **Tabuleiros dos jogos da memória** (`jogo_memoria_reforma`, `_brasil_colonia`, `_holandesas_digital`): usavam `role="grid"` sem linhas, o que é ARIA inválido. O tabuleiro passou a `role="group"`, e cada carta passou a `role="button"` com o rótulo "Carta N". Antes, o leitor de tela também lia o texto da carta virada para baixo, o que entregava a resposta.
+- **Abas da `gestao_escolar`**: o `role="tablist"` não tinha abas dentro. As abas agora têm `role="tab"`, `aria-selected` (atualizado ao trocar de aba) e `aria-controls`, e os painéis têm `role="tabpanel"`.
+- **`atividades_interativas`**: o seletor de tipo de questão ganhou o rótulo "Tipo da nova questão".
+- **Contraste**: escureci ou clareei as cores de texto abaixo de 4,5:1, mantendo o tom de cada uma, em 23 páginas e no JSX de 3 páginas React. Onde o texto branco ficava sobre o amarelo das cartas do UNO, troquei o texto por um escuro para não alterar as cores do baralho. No `escola_organizada`, os botões passaram de `blue-500` para `blue-600`.
+
+### Ainda aberto
+
+- `historiagames`: as falhas que restam aparecem durante as animações de entrada, quando as cores ainda estão no meio da transição. Sobra um caso real: o botão índigo `#6366f1` com texto branco, com 4,46:1, logo abaixo do mínimo de 4,5.
+- `pipeline_multi_ia`: os números grandes das etapas usam um cinza escuro decorativo de propósito.
+
+**Testes:** o build não alterou mais nada na segunda execução. As 29 páginas abriram sem erro de JS. O teste do corretor Pro (seção 6) passou de novo.
