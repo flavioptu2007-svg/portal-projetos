@@ -13,7 +13,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eaf1f
 
 /* ─── Header ─── */
 h1{color:#1a237e;text-align:center;font-size:1.4rem;margin-bottom:.25rem;letter-spacing:-.5px}
-.subtitle{text-align:center;color:#5c6bc0;font-size:.8rem;margin-bottom:1rem}
+.subtitle{text-align:center;color:#5564bd;font-size:.8rem;margin-bottom:1rem}
 
 /* ─── Header Bar ─── */
 .header-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem}
@@ -22,7 +22,7 @@ h1{color:#1a237e;text-align:center;font-size:1.4rem;margin-bottom:.25rem;letter-
 .stats{display:flex;gap:.5rem;flex-wrap:wrap}
 .stat{background:#fff;border-radius:8px;padding:.5rem 1rem;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:center;min-width:80px}
 .stat .num{font-size:1.2rem;font-weight:700;color:#1a237e}
-.stat .label{font-size:.65rem;color:#78909c;text-transform:uppercase;letter-spacing:.5px}
+.stat .label{font-size:.65rem;color:#607883;text-transform:uppercase;letter-spacing:.5px}
 
 /* ─── Sound Toggle ─── */
 .sound-toggle{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:.5rem .65rem;cursor:pointer;font-size:.85rem;transition:all .2s;display:flex;align-items:center;gap:4px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -94,7 +94,7 @@ h1{color:#1a237e;text-align:center;font-size:1.4rem;margin-bottom:.25rem;letter-
 .win-box .btn-restart{margin-top:1rem}
 
 /* ─── Footer ─── */
-footer{text-align:center;margin-top:1.5rem;padding-bottom:.5rem;font-size:.7rem;color:#b0bec5}
+footer{text-align:center;margin-top:1.5rem;padding-bottom:.5rem;font-size:.7rem;color:#596e79}
 </style>
 </head>
 <body>
@@ -121,7 +121,7 @@ footer{text-align:center;margin-top:1.5rem;padding-bottom:.5rem;font-size:.7rem;
 
   <div class="status" id="status">Clique em duas cartas para encontrar os pares</div>
 
-  <div class="board" id="board" role="grid" aria-label="Tabuleiro do jogo da memória"></div>
+  <div class="board" id="board" role="group" aria-label="Tabuleiro do jogo da memória"></div>
 
   <div class="restart-wrap">
     <button class="btn-restart" id="restartBtn">🔄 Reiniciar Jogo</button>
@@ -339,7 +339,8 @@ function renderBoard(){
   cards.forEach((c,i)=>{
     const art=document.createElement("article");
     art.className="card";
-    art.setAttribute("role","gridcell");
+    art.setAttribute("role","button");
+    art.setAttribute("aria-label","Carta "+(i+1));
     art.setAttribute("tabindex","0");
     art.dataset.index=i;
 

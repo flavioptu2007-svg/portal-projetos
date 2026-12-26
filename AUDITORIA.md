@@ -163,3 +163,62 @@ Baseline (Chromium headless via Playwright, servidor local, 29 páginas): nenhum
 - Links locais: `tools/check_site.py` sem referências quebradas.
 - Acessibilidade corrigida: `lang="en"` em `quiz_historico_en.html` (estava `pt-BR`); `aria-label`/`for` em campos sem rótulo (gabaritos OMREdu, gestão escolar, bingo, minha história, corretor pro).
 - Pendente: confirmar se o identificador de modelo `claude-opus-5-5` em `omredu_claude.js` está disponível na conta que usará a rota; migrar corretores OMREdu para a `ia-lab-api` (item 2.2).
+
+---
+
+## 6. Revisão de 17/12/2026
+
+A seção 5 está no PR #16 (SRI no React, cabeçalhos e smoke test no CI), ainda aberto. Esta revisão parte do `main` em `7295a0c` e não repete o que o #16 faz.
+
+**Linha de base:** `tools/check_site.py` passou nas 29 páginas. O build não alterou nenhum HTML. `npm audit` não encontrou vulnerabilidades. As 29 páginas abriram sem erro de JS no Chromium headless.
+
+**BNCC:** os 46 códigos citados no repositório existem no `@bncc/dados` 0.4.0. Nenhum código novo entrou desde a revisão de outubro.
+
+**XSS:** revisei as páginas com `innerHTML` que não usam `esc()`. Em todas elas o conteúdo inserido vem de dados fixos do próprio jogo. A busca do `historiagames` só filtra a lista e não insere o termo na página.
+
+### Corrigido
+
+| Gravidade | Item | Correção |
+|---|---|---|
+| ALTA | `corretor_gabaritos_pro.html` tinha `gemini-2.0-flash` como modelo padrão. O Google desligou esse modelo em 01/06/2026. As opções `gemini-1.5-flash` e `gemini-2.5-flash` também já não valem: desde 01/12/2026 o `gemini-2.5-flash` é desviado para o `gemini-3.5-flash-lite`. | As opções agora são `gemini-3.5-flash-lite` (padrão, é o substituto indicado pelo Google) e `gemini-2.5-flash-lite` (o Google informa que segue disponível). Um modelo antigo que esteja salvo no navegador passa para o padrão automaticamente. |
+| MÉDIA | A chave Gemini ia na URL (`?key=`), que fica em logs e no histórico, e ficava gravada no `localStorage` sem prazo. | A chave agora vai no cabeçalho `x-goog-api-key` e fica só no `sessionStorage`, como no OMREdu. A chave antiga do `localStorage` é apagada ao abrir a página. |
+| BAIXA | `maxOutputTokens: 1024` pode cortar o JSON quando o modelo usa tokens de raciocínio. | Aumentado para 4096. |
+| BAIXA | O DiárioPro vinha com trimestres genéricos (fev–abr, mai–jul, ago–nov). | O padrão agora é o calendário 2026 da rede: 04/02–20/05, 21/05–09/09 e 10/09–18/12. Quem já usa o DiárioPro mantém a configuração salva. |
+| BAIXA | O DiárioPro (OpenRouter) listava `google/gemini-2.0-flash-001`, um modelo desligado. | Removido da lista. |
+
+**Testes:** as 29 páginas abriram sem erro. Também testei o corretor Pro contra uma API Gemini simulada:
+- A requisição sai sem chave na URL e com o cabeçalho certo.
+- O modelo usado é o `gemini-3.5-flash-lite` e o resultado é exibido.
+- Um nome de aluno com `<img onerror>` não executou.
+- A chave antiga do `localStorage` foi apagada.
+
+### Ainda aberto
+
+- A lista de modelos do OpenRouter no DiárioPro (`gpt-4o-mini`, `llama-3.3-70b`, `deepseek-chat`, `qwen2.5-72b`) não foi conferida, porque `openrouter.ai` está bloqueado neste ambiente.
+- Continuam abertos os itens já listados no PR #16: Tailwind 4, SRI do Font Awesome e autenticação da `ia-lab-api`.
+
+---
+
+## 7. Acessibilidade e contraste (22/12/2026)
+
+Rodei o axe-core 4 (regras WCAG 2.0/2.1 nível A e AA) nas 29 páginas, no Chromium headless, e contei só as falhas de impacto **crítico** ou **sério**.
+
+| | Antes | Depois |
+|---|---|---|
+| Críticas (ARIA, campo sem nome) | 102 | 0 |
+| Contraste de cor | 386 | 42 |
+| Link sem distinção no texto | 1 | 1 |
+
+### Corrigido
+
+- **Tabuleiros dos jogos da memória** (`jogo_memoria_reforma`, `_brasil_colonia`, `_holandesas_digital`): usavam `role="grid"` sem linhas, o que é ARIA inválido. O tabuleiro passou a `role="group"`, e cada carta passou a `role="button"` com o rótulo "Carta N". Antes, o leitor de tela também lia o texto da carta virada para baixo, o que entregava a resposta.
+- **Abas da `gestao_escolar`**: o `role="tablist"` não tinha abas dentro. As abas agora têm `role="tab"`, `aria-selected` (atualizado ao trocar de aba) e `aria-controls`, e os painéis têm `role="tabpanel"`.
+- **`atividades_interativas`**: o seletor de tipo de questão ganhou o rótulo "Tipo da nova questão".
+- **Contraste**: escureci ou clareei as cores de texto abaixo de 4,5:1, mantendo o tom de cada uma, em 23 páginas e no JSX de 3 páginas React. Onde o texto branco ficava sobre o amarelo das cartas do UNO, troquei o texto por um escuro para não alterar as cores do baralho. No `escola_organizada`, os botões passaram de `blue-500` para `blue-600`.
+
+### Ainda aberto
+
+- `historiagames`: as falhas que restam aparecem durante as animações de entrada, quando as cores ainda estão no meio da transição. Sobra um caso real: o botão índigo `#6366f1` com texto branco, com 4,46:1, logo abaixo do mínimo de 4,5.
+- `pipeline_multi_ia`: os números grandes das etapas usam um cinza escuro decorativo de propósito.
+
+**Testes:** o build não alterou mais nada na segunda execução. As 29 páginas abriram sem erro de JS. O teste do corretor Pro (seção 6) passou de novo.

@@ -311,9 +311,10 @@ function seedDemo(){
       professor:'Flávio Alexandre dos Santos', escola:'C.M.E. Coraci Meireles de Oliveira', cidade:'Paracatu/MG',
       anoLetivo: 2026, limiteFrequencia: 75,
       periodos: [
-        {id:'p1', nome:'1º Trimestre', inicio:'2026-02-01', fim:'2026-04-30'},
-        {id:'p2', nome:'2º Trimestre', inicio:'2026-05-01', fim:'2026-07-31'},
-        {id:'p3', nome:'3º Trimestre', inicio:'2026-08-01', fim:'2026-11-30'}
+        // Calendário 2026 da rede municipal de Paracatu (200 dias letivos)
+        {id:'p1', nome:'1º Trimestre', inicio:'2026-02-04', fim:'2026-05-20'},
+        {id:'p2', nome:'2º Trimestre', inicio:'2026-05-21', fim:'2026-09-09'},
+        {id:'p3', nome:'3º Trimestre', inicio:'2026-09-10', fim:'2026-12-18'}
       ],
       disciplinas: [{id:'his', nome:'História', cor:'#7c3aed', carga:5}],
       ia: { provider:'openrouter', model:'openai/gpt-4o-mini', anonimizar:true, consentido:false }
@@ -1821,7 +1822,7 @@ function renderConfiguracoes(){
     '<div class="card"><h2>🤖 Assistente de IA (OpenRouter)</h2>'+
       '<div class="grid grid-2">'+
       '<div class="campo"><label>Provedor</label><select id="cf-prov"><option value="local">Local (offline)</option><option value="openrouter" '+(cfg.ia.provider==='openrouter'?'selected':'')+'>OpenRouter</option></select></div>'+
-      '<div class="campo"><label>Modelo</label><select id="cf-model">'+['openai/gpt-4o-mini','meta-llama/llama-3.3-70b-instruct','google/gemini-2.0-flash-001','deepseek/deepseek-chat','qwen/qwen2.5-72b-instruct'].map(m=>'<option '+(cfg.ia.model===m?'selected':'')+'>'+m+'</option>').join('')+'</select></div>'+
+      '<div class="campo"><label>Modelo</label><select id="cf-model">'+['openai/gpt-4o-mini','meta-llama/llama-3.3-70b-instruct','deepseek/deepseek-chat','qwen/qwen2.5-72b-instruct'].map(m=>'<option '+(cfg.ia.model===m?'selected':'')+'>'+m+'</option>').join('')+'</select></div>'+
       '<div class="campo"><label for="cf-key">Chave da API (somente nesta aba — sessionStorage)</label><input id="cf-key" type="password" placeholder="sk-or-v1-..." value="" autocomplete="off"><div style="font-size:.7rem;color:var(--texto2)">A chave nunca é salva em disco nem registrada em logs/auditoria. Some ao fechar a aba.</div></div>'+
       '<div class="campo"><label><input id="cf-anon" type="checkbox" '+(cfg.ia.anonimizar?'checked':'')+' style="width:auto"> Anonimizar nomes antes do envio (LGPD)</label><div style="font-size:.7rem;color:var(--texto2)">Nomes de estudantes são substituídos por ALUNO1, ALUNO2... antes de qualquer envio à API.</div></div>'+
       '</div>'+

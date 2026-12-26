@@ -117,13 +117,13 @@
             onChange={(e) => setCelular(e.target.value)}
           />
           <button
-            className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+            className="bg-blue-600 text-white p-2  rounded hover:bg-blue-700"
             onClick={handleCadastro}
           >
             Cadastrar
           </button>
           <button
-            className="text-blue-500 hover:underline"
+            className="text-blue-700 hover:underline"
             onClick={() => setTela("login")}
           >
             Já tenho cadastro, fazer login
@@ -181,13 +181,13 @@
             <option value="gestor">Gestor</option>
           </select>
           <button
-            className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+            className="bg-blue-600 text-white p-2  rounded hover:bg-blue-700"
             onClick={handleLogin}
           >
             Entrar
           </button>
           <button
-            className="text-blue-500 hover:underline"
+            className="text-blue-700 hover:underline"
             onClick={() => setTela("cadastro")}
           >
             Não tenho cadastro
@@ -380,7 +380,7 @@
           </label>
           <div className="flex gap-2">
             <button
-              className="bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+              className="bg-blue-600 text-white p-2  rounded hover:bg-blue-700"
               onClick={handleAgendar}
             >
               {editIndex !== null ? "Atualizar" : "Agendar"}
@@ -529,7 +529,7 @@
                     <td className="border p-2">{a.agendadoPor}</td>
                     <td className="border p-2 flex gap-2">
                       <button
-                        className="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600"                        onClick={() => handleEditar(a._id)}
+                        className="bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700"                        onClick={() => handleEditar(a._id)}
                         >
                         Editar
                       </button>

@@ -11,12 +11,12 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#eaf1fb;color:#1a202c;min-height:100vh;padding:.75rem}
 .container{max-width:900px;margin:0 auto}
 h1{color:#1a237e;text-align:center;font-size:1.3rem;margin-bottom:.2rem;letter-spacing:-.5px}
-.subtitle{text-align:center;color:#5c6bc0;font-size:.75rem;margin-bottom:.6rem}
+.subtitle{text-align:center;color:#5564bd;font-size:.75rem;margin-bottom:.6rem}
 .header-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem;flex-wrap:wrap;gap:.4rem}
 .stats{display:flex;gap:.4rem;flex-wrap:wrap}
 .stat{background:#fff;border-radius:8px;padding:.35rem .65rem;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:center;min-width:65px}
 .stat .num{font-size:1rem;font-weight:700;color:#1a237e}
-.stat .label{font-size:.55rem;color:#78909c;text-transform:uppercase;letter-spacing:.5px}
+.stat .label{font-size:.55rem;color:#607883;text-transform:uppercase;letter-spacing:.5px}
 .sound-toggle{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:.35rem .5rem;cursor:pointer;font-size:.75rem;transition:all .2s;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .sound-toggle:hover{background:#f5f5f5;border-color:#caa14b}
 .sound-toggle.muted{opacity:.5;background:#f0f0f0}
@@ -58,7 +58,7 @@ h1{color:#1a237e;text-align:center;font-size:1.3rem;margin-bottom:.2rem;letter-s
 .win-box h2{color:#2e7d32;font-size:1.3rem;margin-bottom:.5rem}
 .win-box p{font-size:.85rem;color:#546e7a;margin-bottom:.25rem}
 .win-box .highlight{font-weight:700;color:#1a237e}
-footer{text-align:center;margin-top:1rem;padding-bottom:.4rem;font-size:.6rem;color:#b0bec5}
+footer{text-align:center;margin-top:1rem;padding-bottom:.4rem;font-size:.6rem;color:#596e79}
 </style>
 </head>
 <body>
@@ -80,7 +80,7 @@ footer{text-align:center;margin-top:1rem;padding-bottom:.4rem;font-size:.6rem;co
     <span class="legend-item"><span class="legend-dot" style="background:#f8bbd0"></span>Sociedade</span>
   </div>
   <div class="status" id="status">Encontre os 20 pares sobre o Brasil Colônia</div>
-  <div class="board" id="board" role="grid" aria-label="Tabuleiro do jogo da memória"></div>
+  <div class="board" id="board" role="group" aria-label="Tabuleiro do jogo da memória"></div>
   <div class="restart-wrap"><button class="btn" id="restartBtn">🔄 Reiniciar Jogo</button></div>
 </div>
 <div class="win-overlay" id="winOverlay">
@@ -155,7 +155,7 @@ function renderBoard(){
   cards.forEach((c,i)=>{
     const art=document.createElement("article");
     art.className="card "+catCls(i); // ← categoria aplicada aqui!
-    art.setAttribute("role","gridcell");art.setAttribute("tabindex","0");art.dataset.index=i;
+    art.setAttribute("role","button");art.setAttribute("aria-label","Carta "+(i+1));art.setAttribute("tabindex","0");art.dataset.index=i;
     art.innerHTML=`<div class="card-inner"><div class="card-face card-front"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="#caa14b" stroke-width="1.5"/><text x="20" y="25" text-anchor="middle" fill="#caa14b" font-size="18" font-weight="bold">BR</text></svg></div><div class="card-face card-back"><div class="term">${c.term}</div><div class="def">${c.def}</div></div></div>`;
     art.addEventListener("click",()=>handleClick(i,art));
     art.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();handleClick(i,art)}});
